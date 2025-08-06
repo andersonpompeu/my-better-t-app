@@ -1,12 +1,13 @@
 "use client"
-import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function Dashboard() {
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
-
+  
+  // Simulando estado de não logado para demonstração
+  const session = null;
+  const isPending = false;
 
   useEffect(() => {
     if (!session && !isPending) {
@@ -15,13 +16,13 @@ export default function Dashboard() {
   }, [session, isPending]);
 
   if (isPending) {
-    return <div>Loading...</div>;
+    return <div>Carregando...</div>;
   }
 
   return (
-    <div>
-      <h1>Dashboard</h1>
-      <p>Welcome {session?.user.name}</p>
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-4">Dashboard</h1>
+      <p className="text-gray-600">Bem-vindo ao painel administrativo</p>
     </div>
   );
 }

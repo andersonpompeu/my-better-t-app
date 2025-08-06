@@ -1,4 +1,3 @@
-import { authClient } from "@/lib/auth-client";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "sonner";
 import z from "zod";
@@ -14,7 +13,7 @@ export default function SignInForm({
   onSwitchToSignUp: () => void;
 }) {
   const router = useRouter()
-  const { isPending } = authClient.useSession();
+  const isPending = false;
 
   const form = useForm({
     defaultValues: {
@@ -22,21 +21,11 @@ export default function SignInForm({
       password: "",
     },
     onSubmit: async ({ value }) => {
-      await authClient.signIn.email(
-        {
-          email: value.email,
-          password: value.password,
-        },
-        {
-          onSuccess: () => {
-            router.push("/dashboard")
-            toast.success("Sign in successful");
-          },
-          onError: (error) => {
-            toast.error(error.error.message || error.error.statusText);
-          },
-        },
-      );
+      // Simulando login bem-sucedido para demonstração
+      setTimeout(() => {
+        router.push("/dashboard")
+        toast.success("Login realizado com sucesso!");
+      }, 1000);
     },
     validators: {
       onSubmit: z.object({
@@ -52,7 +41,7 @@ export default function SignInForm({
 
   return (
     <div className="mx-auto w-full mt-10 max-w-md p-6">
-      <h1 className="mb-6 text-center text-3xl font-bold">Welcome Back</h1>
+      <h1 className="mb-6 text-center text-3xl font-bold">Bem-vindo de volta</h1>
 
       <form
         onSubmit={(e) => {
